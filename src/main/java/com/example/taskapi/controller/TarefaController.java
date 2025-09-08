@@ -20,13 +20,13 @@ public class TarefaController {
         this.tarefaRepository = tarefaRepository;
     }
 
-    // Criar tarefa
+    // Criar várias tarefas
     @PostMapping
-    public Tarefa criarTarefa(@RequestBody Tarefa tarefa) {
-        return tarefaRepository.save(tarefa);
+    public List<Tarefa> criarTarefas(@RequestBody List<Tarefa> tarefas) {
+        return tarefaRepository.saveAll(tarefas);
     }
 
-    // Listar todas
+    // Listar todas as tarefas
     @GetMapping
     public List<Tarefa> listarTodas() {
         return tarefaRepository.findAll();
@@ -40,7 +40,7 @@ public class TarefaController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Atualizar
+    // Atualizar tarefa (pode passar seu nome no corpo da requisição)
     @PutMapping("/{id}")
     public ResponseEntity<Tarefa> atualizar(@PathVariable Long id, @RequestBody Tarefa tarefaAtualizada) {
         return tarefaRepository.findById(id)
@@ -53,14 +53,29 @@ public class TarefaController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Remover
-@DeleteMapping("/{id}")
-public ResponseEntity<Map<String, String>> deletarTarefa(@PathVariable Long id) {
-    tarefaRepository.deleteById(id);
+    // Deletar tarefa por ID
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Map<String, String>> deletarTarefa(@PathVariable Long id) {
+        if (!tarefaRepository.existsById(id)) {
+            return ResponseEntity.notFound().build();
+        }
 
-    Map<String, String> resposta = new HashMap<>();
-    resposta.put("mensagem", "Tarefa com ID " + id + " foi deletada com sucesso!");
+        tarefaRepository.deleteById(id);
 
-    return ResponseEntity.ok(resposta);
-}
+        Map<String, String> resposta = new HashMap<>();
+        resposta.put("mensagem", "Tarefa com ID " + id + " foi deletada com sucesso!");
+
+        return ResponseEntity.ok(resposta);
+    }
+
+    // Deletar todas as tarefas
+    @DeleteMapping
+    public ResponseEntity<Map<String, String>> deletarTodas() {
+        tarefaRepository.deleteAll();
+
+        Map<String, String> resposta = new HashMap<>();
+        resposta.put("mensagem", "Todas as tarefas foram deletadas com sucesso!");
+
+        return ResponseEntity.ok(resposta);
+    }
 }
