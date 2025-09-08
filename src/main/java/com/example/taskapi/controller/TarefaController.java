@@ -69,13 +69,13 @@ public class TarefaController {
     }
 
     // Deletar todas as tarefas
-    @DeleteMapping
-    public ResponseEntity<Map<String, String>> deletarTodas() {
-        tarefaRepository.deleteAll();
+    @DeleteMapping("/todas")
+public ResponseEntity<Map<String, String>> deletarTodas() {
+    tarefaRepository.deleteAll();
 
-        Map<String, String> resposta = new HashMap<>();
-        resposta.put("mensagem", "Todas as tarefas foram deletadas com sucesso!");
+    Map<String, String> resposta = new HashMap<>();
+    resposta.put("mensagem", "Todas as tarefas foram deletadas com sucesso!");
 
-        return ResponseEntity.ok(resposta);
-    }
+    return ResponseEntity.ok(resposta);
+}
 }
